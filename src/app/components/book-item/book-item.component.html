@@ -1,0 +1,12 @@
+<article class="book-item">
+  <header>
+    <h3>
+        {{ book().name }}
+    </h3>
+    <ng-content select="[slot=header]"></ng-content>
+  </header>
+  <ng-content select="[slot=content]"></ng-content>
+  <div class="footer-section">
+    <ng-content select="[slot=footer]"></ng-content>
+  </div>
+</article>

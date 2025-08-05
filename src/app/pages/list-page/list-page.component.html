@@ -1,0 +1,36 @@
+<main>
+  <section class="books-container">
+    <search 
+      [disabled]="loading() || !!error()"
+      (searchChange)="onSearchChange($event)" />
+    @if (loading()) {
+    <info [text]="'Loading...'" />
+    } @else if (error()) {
+    <info [text]="'Error: {{ error() }}'" />
+    } @else { @if (books().length > 0) {
+    <div (click)="goToDetails($event)">
+      @for (book of books(); track book.isbn)
+      {
+      <book-item [book]="book">
+        <add-to-favorite
+          slot="header"
+          [book]="book"
+        />
+        <custom-button
+          slot="footer"
+          [attr.data-id]="book.isbn"
+          [type]="'primary'"
+          size="medium"
+          [fullWidth]="true">
+            Go to details
+        </custom-button>
+      </book-item>
+      }
+    </div>
+    } @else {
+    <info [text]="'No books found.'" />
+    } }
+  </section>
+</main>
+
+<!-- [attr.data-id]="book.isbn" -->

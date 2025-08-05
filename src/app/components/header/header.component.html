@@ -1,0 +1,9 @@
+<header>
+    <nav>
+        <nav-link [link]="ROUTES.LIST_PAGE" [title]="PAGE_TITLES.BOOKS_LIST" />
+        <nav-link [link]="ROUTES.FAVORITES" [title]="PAGE_TITLES.FAVORITES + ' (' + favorites().length + ')' " />
+    </nav>
+    <div class="title-section">
+        <h1 class="page-title">{{ currentTitle() }}</h1>
+    </div>
+</header>

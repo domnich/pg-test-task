@@ -1,0 +1,73 @@
+header {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.title-section {
+  text-align: center;
+  
+  .page-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    @supports not (-webkit-background-clip: text) {
+      color: #1e293b;
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  header {
+    padding: 1rem 2rem;
+  }
+  
+  nav {
+    justify-content: flex-start;
+    margin-bottom: 1.25rem;
+  }
+  
+  .title-section {
+    text-align: left;
+    
+    .page-title {
+      font-size: 2rem;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  header {
+    padding: 1.25rem 3rem;
+  }
+    
+  nav {
+    margin-bottom: 1.5rem;
+  }
+    
+  .title-section {
+    .page-title {
+      font-size: 2.25rem;
+    }
+  }
+}

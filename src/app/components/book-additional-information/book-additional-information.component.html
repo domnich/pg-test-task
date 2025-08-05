@@ -1,0 +1,30 @@
+<div class="book-details">
+  <div class="book-authors">
+    @if (authors()) {
+      <p class="authors">
+        <strong>Author(s):</strong> {{ authors() }}
+      </p>
+    }
+  </div>
+
+  <div class="book-metadata">
+    <div class="metadata-item">
+      <strong>Publisher:</strong> {{ book().publisher }}
+    </div>
+    <div class="metadata-item">
+      <strong>Pages:</strong> {{ book().numberOfPages }}
+    </div>
+    <div class="metadata-item">
+      <strong>Released:</strong> {{ book().released | date:'mediumDate' }}
+    </div>
+    <div class="metadata-item">
+      <strong>Country:</strong> {{ book().country }}
+    </div>
+    <div class="metadata-item">
+      <strong>Format:</strong> {{ book().mediaType }}
+    </div>
+    <div class="metadata-item">
+      <strong>ISBN:</strong> {{ book().isbn }}
+    </div>
+  </div>
+</div>

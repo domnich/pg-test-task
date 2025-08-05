@@ -1,0 +1,9 @@
+@if (favorites().length > 0) {
+  @for (book of favorites(); track book.isbn) {
+    <book-item [book]="book!">
+      <add-to-favorite slot="header" [book]="book!" />
+    </book-item>
+  }
+} @else {
+  <info [text]="'No favorites found.'" />
+}

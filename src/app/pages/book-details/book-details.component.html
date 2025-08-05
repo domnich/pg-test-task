@@ -1,0 +1,14 @@
+<main class="book-details-container">
+  @if (book() && !loading()) {
+    <div class="back-button-container">
+      <back-button />
+      <add-to-favorite [book]="book()!" />
+    </div>
+    <book-item [book]="book()!">
+      <book-additional-information slot="content" [book]="book()!" />
+    </book-item>
+  }
+  @if (loading()) {
+    <info [text]="'Loading...'" />
+  }
+</main>
