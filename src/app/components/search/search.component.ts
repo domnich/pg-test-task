@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input, OnDestroy, output, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, effect } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'search',
@@ -10,20 +11,14 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
   styleUrl: './search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SearchComponent implements OnDestroy {
+export class SearchComponent {
   searchControl = new FormControl('');
   searchChange = output<string>();
   disabled = input(false);
-  private ngUnsubscribe = new Subject<void>();
 
   constructor() {
     this.init();
     this.watchDisabledState();
-  }
-
-  ngOnDestroy() {
-    this.ngUnsubscribe.next();
-    this.ngUnsubscribe.complete();
   }
 
   private init() {
@@ -31,7 +26,7 @@ export class SearchComponent implements OnDestroy {
       .pipe(
         debounceTime(300),
         distinctUntilChanged(),
-        takeUntil(this.ngUnsubscribe)
+        takeUntilDestroyed()
       )
       .subscribe((value) => this.searchChange.emit(value ?? ''));
   }
